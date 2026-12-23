@@ -1,0 +1,6 @@
+Feature,Category,Reach (Tickets/Mo),Impact (0.25-3),Confidence (%),Effort (Person-Weeks),RICE Score,Priority Tier,Rationale
+Confidence-Gated Routing & Citations,Grounding & Trust,5000,3.0,95,1.5,9500,P0 - Must Have,Core mechanism preventing hallucinations while deflecting answerable FAQs.
+PII Redaction & Injection Guardrail,Privacy & Safety,5000,2.0,95,1.0,9500,P0 - Must Have,Essential compliance & security gate before any public rollout.
+Frustration & Explicit Human Handoff,Customer UX,1200,3.0,90,1.0,3240,P0 - Must Have,Prevents angry users from churning inside bot loops; P0 escalation path.
+PM Threshold Trade-Off Simulator,PM Analytics,1000,2.0,90,1.5,1200,P1 - Should Have,Empowers PMs to justify threshold selection with savings vs risk data.
+Live Zendesk/Intercom Webhook Sync,Integrations,2000,2.0,70,3.5,800,P2 - Later (v2),Valuable for production scale; simulated Handoff Queue suffices for MVP validation.

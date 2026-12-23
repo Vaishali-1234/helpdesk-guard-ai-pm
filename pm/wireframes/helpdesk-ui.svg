@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 620" width="1100" height="620" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1100" height="620" fill="#f1f5f9" rx="12"/>
+  <rect x="20" y="20" width="1060" height="580" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="20" y="20" width="1060" height="48" rx="10" fill="#0f172a"/>
+  <circle cx="46" cy="44" r="6" fill="#ef4444"/>
+  <circle cx="66" cy="44" r="6" fill="#f59e0b"/>
+  <circle cx="86" cy="44" r="6" fill="#22c55e"/>
+  <text x="115" y="49" font-size="14" font-weight="600" fill="#f8fafc">HelpDesk Guard — Wireframe: Customer Guardrail Chat &amp; PM Threshold Console</text>
+
+  <!-- Left Sidebar: PM Controls -->
+  <rect x="20" y="68" width="240" height="532" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="38" y="98" font-size="12" font-weight="700" fill="#475569">PM GUARDRAIL CONTROLS</text>
+  <text x="38" y="132" font-size="12" font-weight="600" fill="#0f172a">Confidence Threshold: 0.35</text>
+  <rect x="38" y="144" width="200" height="8" rx="4" fill="#cbd5e1"/>
+  <rect x="38" y="144" width="90" height="8" rx="4" fill="#2563eb"/>
+  <circle cx="128" cy="148" r="8" fill="#1d4ed8"/>
+
+  <rect x="38" y="182" width="200" height="72" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="206" font-size="11" font-weight="700" fill="#475569">SAFETY GUARDRAILS</text>
+  <text x="52" y="226" font-size="12" fill="#15803d">[x] PII Redaction (Card/Email)</text>
+  <text x="52" y="244" font-size="12" fill="#15803d">[x] Prompt Injection Block</text>
+
+  <rect x="38" y="272" width="200" height="88" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="52" y="296" font-size="11" font-weight="700" fill="#475569">PROJECTED IMPACT (5K/MO)</text>
+  <text x="52" y="320" font-size="13" font-weight="700" fill="#0f172a">Deflection: 60.0%</text>
+  <text x="52" y="340" font-size="12" fill="#16a34a">Wrong-Answer Risk: 0.0%</text>
+
+  <!-- Center Pane: Support Simulator -->
+  <rect x="260" y="68" width="430" height="532" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="280" y="98" font-size="12" font-weight="700" fill="#475569">LIVE CUSTOMER QUERY &amp; ROUTING</text>
+
+  <!-- Resolved Example -->
+  <rect x="280" y="116" width="390" height="190" rx="8" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="296" y="140" font-size="12" font-weight="700" fill="#15803d">CASE A: AUTO_RESOLVED (Score: 0.64)</text>
+  <text x="296" y="162" font-size="12" fill="#0f172a">Q: "What is the refund window for an annual plan?"</text>
+  <text x="296" y="188" font-size="12" fill="#334155">A: Annual plans are eligible for a full refund</text>
+  <text x="296" y="205" font-size="12" fill="#334155">within 14 days of initial purchase or renewal.</text>
+  <rect x="296" y="226" width="215" height="26" rx="13" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="310" y="243" font-size="11" font-weight="600" fill="#166534">Source: billing_and_refunds.md</text>
+  <text x="296" y="282" font-size="11" fill="#475569">PII Redacted: None  ·  Latency: 1.4ms</text>
+
+  <!-- Escalated Example -->
+  <rect x="280" y="324" width="390" height="250" rx="8" fill="#fffbeb" stroke="#d97706"/>
+  <text x="296" y="348" font-size="12" font-weight="700" fill="#b45309">CASE B: HUMAN_HANDOFF (P0 - Urgent)</text>
+  <text x="296" y="370" font-size="12" fill="#0f172a">Q: "My card [REDACTED_CARD] was charged twice!"</text>
+  <rect x="296" y="392" width="358" height="162" rx="6" fill="#ffffff" stroke="#fde68a"/>
+  <text x="312" y="416" font-size="12" font-weight="700" fill="#0f172a">Structured Handoff Ticket: HD-1001</text>
+  <text x="312" y="440" font-size="11" fill="#334155">Reason: High frustration / billing dispute</text>
+  <text x="312" y="460" font-size="11" fill="#334155">Priority: P0 - Urgent</text>
+  <text x="312" y="480" font-size="11" fill="#334155">PII Masked: [CARD]</text>
+  <text x="312" y="500" font-size="11" fill="#334155">Top Candidate: billing_and_refunds.md</text>
+  <text x="312" y="532" font-size="11" font-weight="600" fill="#b45309">Zero hallucination — routed safely to agent</text>
+
+  <!-- Right Pane: PM Trade-off & Evals -->
+  <rect x="690" y="68" width="390" height="532" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="710" y="98" font-size="12" font-weight="700" fill="#475569">PM TRADE-OFF CURVE &amp; EVALS</text>
+
+  <rect x="710" y="116" width="350" height="220" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="726" y="140" font-size="12" font-weight="700" fill="#0f172a">Deflection vs. Wrong-Answer Risk</text>
+  <!-- Simple SVG Tradeoff Curve -->
+  <line x1="740" y1="305" x2="1030" y2="305" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="740" y1="165" x2="740" y2="305" stroke="#94a3b8" stroke-width="1.5"/>
+  <polyline points="750,185 810,195 870,210 930,245 1010,290" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <polyline points="750,235 810,285 870,302 930,303 1010,304" fill="none" stroke="#dc2626" stroke-width="3"/>
+  <line x1="870" y1="165" x2="870" y2="305" stroke="#16a34a" stroke-dasharray="5,4" stroke-width="2"/>
+  <text x="876" y="178" font-size="11" font-weight="700" fill="#15803d">Optimal (0.35)</text>
+  <text x="748" y="324" font-size="10" fill="#2563eb">Blue: Deflection %</text>
+  <text x="878" y="324" font-size="10" fill="#dc2626">Red: Wrong-Answer Risk %</text>
+
+  <!-- Golden Eval Card -->
+  <rect x="710" y="356" width="350" height="218" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="726" y="382" font-size="12" font-weight="700" fill="#0f172a">Golden Eval Suite: 12 / 12 Passed (100%)</text>
+  <text x="726" y="412" font-size="12" fill="#15803d">✓ KB Grounding (5/5)</text>
+  <text x="726" y="438" font-size="12" fill="#15803d">✓ Out-of-Scope Handoff (2/2)</text>
+  <text x="726" y="464" font-size="12" fill="#15803d">✓ Frustration &amp; Explicit Handoff (2/2)</text>
+  <text x="726" y="490" font-size="12" fill="#15803d">✓ Prompt Injection Blocked (2/2)</text>
+  <text x="726" y="516" font-size="12" fill="#15803d">✓ PII Redaction Masked (1/1)</text>
+  <text x="726" y="550" font-size="11" fill="#64748b">All checks verified via pytest &amp; Streamlit Tab 3</text>
+</svg>
