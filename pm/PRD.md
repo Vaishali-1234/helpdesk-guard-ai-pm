@@ -7,6 +7,8 @@
 | **Status** | Approved & Shipped (Verified via Golden Evals + Pytest) |
 | **Target Launch** | 4-Week Staged Rollout (Shadow → Canary → GA) |
 | **Stakeholders** | Product, Backend Engineering, UX/Design, Support Ops, Security |
+| **Live Notion Hub** | [HelpDesk Guard — AI PM Portfolio](https://torch-shrimp-d67.notion.site/HelpDesk-Guard-AI-PM-Portfolio-43ff36e10f66805bb8d9e08003470c84) |
+| **Live Figma File** | [HelpDesk Guard — Wireframes & PM Flows](https://www.figma.com/design/3dXXeBcnr75pAsJMvwK63S/HelpDesk-Guard-%E2%80%94-Wireframes---PM-Flows?node-id=0-1&p=f&t=0CaiuHarzXlfPFRM-0) |
 | **Companion Assets** | RICE Matrix (`rice-prioritization.csv`), Jira Backlog (`user-stories-jira-import.csv`), Figma Wireframes (`wireframes/*.svg`) |
 
 ---
