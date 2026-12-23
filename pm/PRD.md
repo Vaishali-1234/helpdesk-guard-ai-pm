@@ -123,15 +123,15 @@ Sweeping our 20-ticket labeled dataset (`data/support_logs.csv`, scaled to **5,0
 gantt
     title HelpDesk Guard — 4-Week Delivery & Rollout Roadmap
     dateFormat  YYYY-MM-DD
-    section Phase 1: Discovery & Build
-    M1: KB Chunking, PRD & RACI Sign-off     :m1, 2026-12-23, 3d
-    M2: 3-Way Router, PII & Injection Guard  :m2, 2026-12-25, 4d
-    section Phase 2: Evals & Shadow Mode
-    M3: 12-Case Golden Eval Harness          :m3, 2026-12-29, 3d
-    M4: Threshold Calibration (0.35) & QA    :m4, 2027-01-01, 4d
-    section Phase 3: Staged Rollout
-    M5: Canary Launch (10% FAQ Traffic)      :m5, 2027-01-05, 5d
-    M6: General Availability (100%)          :m6, 2027-01-10, 4d
+    section Phase 1 - Discovery & Build
+    M1 - KB Chunking, PRD & RACI Sign-off     :m1, 2026-12-23, 3d
+    M2 - 3-Way Router, PII & Injection Guard  :m2, 2026-12-25, 4d
+    section Phase 2 - Evals & Shadow Mode
+    M3 - 12-Case Golden Eval Harness          :m3, 2026-12-29, 3d
+    M4 - Threshold Calibration (0.35) & QA    :m4, 2027-01-01, 4d
+    section Phase 3 - Staged Rollout
+    M5 - Canary Launch (10% FAQ Traffic)      :m5, 2027-01-05, 5d
+    M6 - General Availability (100%)          :m6, 2027-01-10, 4d
 ```
 
 ### Milestone & Exit Gate Table
