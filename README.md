@@ -21,11 +21,12 @@ AI customer support bots fail when they either **hallucinate confident-sounding 
 | **Core AI Routing Engine** | TF-IDF + coverage retriever, PII redactor, injection detector, 3-way router (`AUTO_RESOLVED` / `HUMAN_HANDOFF` / `BLOCKED_SAFETY`) | [engine.py](./src/helpdesk_guard/engine.py) |
 | **PM Threshold Trade-Off Simulator** | Sweeps confidence thresholds (`0.15`–`0.65`) over labeled support logs (`data/support_logs.csv`) | [analytics.py](./src/helpdesk_guard/analytics.py) |
 | **Automated AI Eval Suite** | 12-case Golden Eval harness (grounding, out-of-scope handoff, frustration, injection, PII masking, `<200ms` latency) | [evals.py](./src/helpdesk_guard/evals.py) |
-| **4-Tab Streamlit PM Console** | Live chat simulator, Plotly threshold curve, Golden Eval scorecard, and live Handoff Queue | [app.py](./app.py) |
-| **Product Requirements (Notion)** | Full AI PRD: personas, Goals/Non-Goals, guardrail specs, rollout plan, metrics | [pm/PRD.md](./pm/PRD.md) |
+| **A/B Experiment & CI Gate** | Two-proportion z-test rollout simulator (`SHIP` / `HOLD` / `ITERATE`) + GitHub Actions CI enforcing 100% eval pass rate | [ab_test.py](./src/helpdesk_guard/ab_test.py), [ci.yml](./.github/workflows/ci.yml) |
+| **5-Tab Streamlit PM Console** | Live chat + agent hints, Plotly threshold curve, Golden Eval scorecard, Handoff Queue, and A/B + Telemetry stream | [app.py](./app.py) |
+| **Product Requirements (Notion)** | Executive AI PRD: Business Case, RACI, Goals/Non-Goals, Architecture Flow, Gantt Milestones, Telemetry Plan | [pm/PRD.md](./pm/PRD.md) |
 | **Prioritization (RICE)** | Quantitative feature scoring matrix across 5 capabilities | [pm/rice-prioritization.csv](./pm/rice-prioritization.csv) |
 | **Agile Backlog (Jira / Linear)** | 1 Epic + 8 User Stories with Acceptance Criteria & Story Points | [pm/user-stories-jira-import.csv](./pm/user-stories-jira-import.csv) |
-| **Design & Flows (Figma)** | Editable SVG User Journey & UI Wireframes | [pm/wireframes/](./pm/wireframes/) |
+| **Design & Visuals (Figma)** | 4 Editable SVGs: User Journey, UI Wireframe, 4-Week Gantt Roadmap & Threshold Trade-Off Curve | [pm/wireframes/](./pm/wireframes/) |
 
 ---
 

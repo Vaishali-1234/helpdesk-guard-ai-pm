@@ -15,6 +15,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
+from helpdesk_guard.ab_test import evaluate_ab_experiment
 from helpdesk_guard.analytics import evaluate_threshold, load_support_logs, sweep_thresholds
 from helpdesk_guard.engine import load_knowledge_base, respond_to_query
 from helpdesk_guard.evals import run_golden_evals
@@ -29,6 +30,8 @@ st.set_page_config(
 
 if "handoff_queue" not in st.session_state:
     st.session_state.handoff_queue = []
+if "telemetry_log" not in st.session_state:
+    st.session_state.telemetry_log = []
 if "ticket_seq" not in st.session_state:
     st.session_state.ticket_seq = 1001
 
@@ -68,12 +71,13 @@ with st.sidebar:
         "- `pm/wireframes/*.svg`"
     )
 
-tab1, tab2, tab3, tab4 = st.tabs(
+tab1, tab2, tab3, tab4, tab5 = st.tabs(
     [
         "1. Live Support & Handoff Simulator",
         "2. PM Threshold Trade-Off Curve",
         "3. AI Golden Eval Scorecard",
         "4. KB & Escalation Queue",
+        "5. A/B Rollout & Telemetry",
     ]
 )
 
@@ -102,6 +106,7 @@ with tab1:
             confidence_threshold=threshold,
             ticket_counter=st.session_state.ticket_seq,
         )
+        st.session_state.telemetry_log.extend(resp.telemetry_events)
         if resp.handoff_ticket:
             st.session_state.ticket_seq += 1
             st.session_state.handoff_queue.insert(0, resp.handoff_ticket)
@@ -206,6 +211,7 @@ with tab4:
                     "Ticket": t.ticket_id,
                     "Priority": t.priority,
                     "Reason": t.reason,
+                    "Agent Hint": t.suggested_agent_hint,
                     "Sanitized Query": t.sanitized_query,
                 }
                 for t in st.session_state.handoff_queue
@@ -213,3 +219,38 @@ with tab4:
             st.dataframe(pd.DataFrame(q_rows), width="stretch", hide_index=True)
         else:
             st.info("No escalated tickets yet. Test an out-of-scope or frustrated query in Tab 1.")
+
+with tab5:
+    st.subheader("A/B Experiment Significance & Launch Gate")
+    ab1, ab2 = st.columns(2)
+    with ab1:
+        c_users = st.number_input("Control Group Tickets", min_value=50, max_value=100000, value=1000, step=50)
+        c_conv = st.number_input("Control Self-Serve Resolutions", min_value=0, max_value=100000, value=380, step=10)
+    with ab2:
+        t_users = st.number_input("Treatment (HelpDesk Guard) Tickets", min_value=50, max_value=100000, value=1000, step=50)
+        t_conv = st.number_input("Treatment Safe Resolutions", min_value=0, max_value=100000, value=600, step=10)
+    guardrail_ok = st.checkbox("Guardrail Passed (Wrong-Answer Rate < 1% & P95 < 200ms)", value=True)
+
+    if c_conv <= c_users and t_conv <= t_users:
+        ab = evaluate_ab_experiment(int(c_users), int(c_conv), int(t_users), int(t_conv), guardrail_ok=guardrail_ok)
+        s1, s2, s3, s4 = st.columns(4)
+        s1.metric("Control Rate", f"{ab.control_rate_pct}%")
+        s2.metric("Treatment Rate", f"{ab.treatment_rate_pct}%", f"{ab.absolute_lift_pct:+.2f} pp")
+        s3.metric("p-value (z-test)", f"{ab.p_value:.4f}")
+        s4.metric("95% CI (pp)", f"[{ab.ci_95_low_pct:+.2f}, {ab.ci_95_high_pct:+.2f}]")
+
+        if ab.decision.startswith("SHIP"):
+            st.success(f"PM Decision: **{ab.decision}**")
+        elif ab.decision.startswith("HOLD") or ab.decision.startswith("ROLLBACK"):
+            st.error(f"PM Decision: **{ab.decision}**")
+        else:
+            st.warning(f"PM Decision: **{ab.decision}**")
+    else:
+        st.error("Resolutions cannot exceed total group tickets.")
+
+    st.markdown("---")
+    st.subheader("Live Instrumentation & Telemetry Stream")
+    if st.session_state.telemetry_log:
+        st.dataframe(pd.DataFrame(st.session_state.telemetry_log), width="stretch", hide_index=True)
+    else:
+        st.info("Run any query in Tab 1 to emit PRD telemetry events (`support_query_received`, `ai_auto_resolved`, `human_handoff_created`, `guardrail_blocked`).")

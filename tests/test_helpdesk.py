@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 
+from helpdesk_guard.ab_test import evaluate_ab_experiment
 from helpdesk_guard.analytics import evaluate_threshold, load_support_logs, sweep_thresholds
 from helpdesk_guard.engine import load_knowledge_base, respond_to_query, sanitize_pii
 from helpdesk_guard.evals import run_golden_evals
@@ -67,3 +68,34 @@ def test_threshold_sweep_and_golden_evals():
     assert evals["total_cases"] == 12
     assert evals["passed_cases"] == 12
     assert evals["pass_rate_pct"] == 100.0
+
+
+def test_telemetry_events_and_agent_hint():
+    kb = load_knowledge_base(KB_DIR)
+    ok_resp = respond_to_query(kb, "How do I download a GST invoice for my Team plan?")
+    assert [e["event"] for e in ok_resp.telemetry_events] == [
+        "support_query_received",
+        "ai_auto_resolved",
+    ]
+
+    esc_resp = respond_to_query(kb, "Please transfer me to a human agent about billing invoices")
+    assert [e["event"] for e in esc_resp.telemetry_events] == [
+        "support_query_received",
+        "human_handoff_created",
+    ]
+    assert esc_resp.handoff_ticket is not None
+    assert esc_resp.handoff_ticket.suggested_agent_hint != ""
+
+
+def test_ab_experiment_decisions():
+    ship = evaluate_ab_experiment(1000, 380, 1000, 600, guardrail_ok=True)
+    assert ship.statistically_significant is True
+    assert ship.absolute_lift_pct == 22.0
+    assert ship.decision.startswith("SHIP")
+
+    hold = evaluate_ab_experiment(1000, 380, 1000, 600, guardrail_ok=False)
+    assert hold.decision.startswith("HOLD")
+
+    iterate = evaluate_ab_experiment(100, 40, 100, 43, guardrail_ok=True)
+    assert iterate.statistically_significant is False
+    assert iterate.decision.startswith("ITERATE")

@@ -1,0 +1,23 @@
+name: HelpDesk Guard CI & Eval Gate
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run unit tests
+        run: pytest -v
+      - name: Enforce 100% Golden Eval release gate
+        run: |
+          python -c "import sys; sys.path.insert(0, 'src'); from helpdesk_guard.evals import run_golden_evals; r = run_golden_evals('data/kb', 0.35); assert r['pass_rate_pct'] == 100.0, r; print('Golden Eval Gate Passed:', r['passed_cases'], '/', r['total_cases'])"

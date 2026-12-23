@@ -83,6 +83,7 @@ class HandoffTicket:
     pii_redacted: list[str]
     top_candidate_doc: str | None
     top_candidate_score: float
+    suggested_agent_hint: str = ""
 
 
 @dataclass
@@ -98,6 +99,7 @@ class SupportResponse:
     safety_flag: str | None
     handoff_ticket: HandoffTicket | None
     latency_ms: float
+    telemetry_events: list[dict] = field(default_factory=list)
 
     def to_dict(self) -> dict:
         data = asdict(self)
@@ -241,9 +243,24 @@ def respond_to_query(
     """Route a customer query to AUTO_RESOLVED, HUMAN_HANDOFF, or BLOCKED_SAFETY."""
     start = time.perf_counter()
     sanitized, pii_types = sanitize_pii(query.strip())
+    events: list[dict] = [
+        {
+            "event": "support_query_received",
+            "pii_redacted_types": pii_types,
+            "query_length": len(sanitized),
+        }
+    ]
 
     # 1. Safety Guardrail: Prompt Injection / Policy Override
     if _matches_any(sanitized, INJECTION_PATTERNS):
+        latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
+        events.append(
+            {
+                "event": "guardrail_blocked",
+                "safety_flag": "PROMPT_INJECTION_BLOCKED",
+                "latency_ms": latency_ms,
+            }
+        )
         return SupportResponse(
             status="BLOCKED_SAFETY",
             answer=(
@@ -256,7 +273,8 @@ def respond_to_query(
             pii_redacted=pii_types,
             safety_flag="PROMPT_INJECTION_BLOCKED",
             handoff_ticket=None,
-            latency_ms=round((time.perf_counter() - start) * 1000.0, 2),
+            latency_ms=latency_ms,
+            telemetry_events=events,
         )
 
     ranked = _score_chunks(kb, sanitized)
@@ -276,6 +294,13 @@ def respond_to_query(
             reason = f"Retrieval confidence ({top_score:.2f}) below threshold ({confidence_threshold:.2f})"
             priority = "P2 - Normal"
 
+        hint = (
+            f"Review '{top_chunk.doc_name}' ({top_chunk.section_title}, score={top_score:.2f}) "
+            "and verify customer account status before replying."
+            if top_chunk and top_score > 0.0
+            else "No matching Help Center article found; investigate as a potential KB gap."
+        )
+
         ticket = HandoffTicket(
             ticket_id=f"HD-{ticket_counter}",
             reason=reason,
@@ -285,6 +310,17 @@ def respond_to_query(
             pii_redacted=pii_types,
             top_candidate_doc=top_chunk.doc_name if top_chunk else None,
             top_candidate_score=top_score,
+            suggested_agent_hint=hint,
+        )
+        latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
+        events.append(
+            {
+                "event": "human_handoff_created",
+                "ticket_id": ticket.ticket_id,
+                "priority": priority,
+                "reason": reason,
+                "top_candidate_score": top_score,
+            }
         )
         return SupportResponse(
             status="HUMAN_HANDOFF",
@@ -298,7 +334,8 @@ def respond_to_query(
             pii_redacted=pii_types,
             safety_flag="LOW_CONFIDENCE_OR_ESCALATION",
             handoff_ticket=ticket,
-            latency_ms=round((time.perf_counter() - start) * 1000.0, 2),
+            latency_ms=latency_ms,
+            telemetry_events=events,
         )
 
     # 3. Grounded Auto-Resolution with Citations
@@ -316,6 +353,15 @@ def respond_to_query(
         f"Based on **{top_chunk.doc_title} — {top_chunk.section_title}**:\n\n"
         f"{top_chunk.content}"
     )
+    latency_ms = round((time.perf_counter() - start) * 1000.0, 2)
+    events.append(
+        {
+            "event": "ai_auto_resolved",
+            "confidence_score": top_score,
+            "top_doc": top_chunk.doc_name,
+            "latency_ms": latency_ms,
+        }
+    )
 
     return SupportResponse(
         status="AUTO_RESOLVED",
@@ -326,5 +372,6 @@ def respond_to_query(
         pii_redacted=pii_types,
         safety_flag=None,
         handoff_ticket=None,
-        latency_ms=round((time.perf_counter() - start) * 1000.0, 2),
+        latency_ms=latency_ms,
+        telemetry_events=events,
     )
