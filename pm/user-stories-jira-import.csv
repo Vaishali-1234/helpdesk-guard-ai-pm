@@ -1,45 +1,10 @@
-Issue Type,Summary,Description,Priority,Story Points,Epic Name,Status,Labels
-Epic,HelpDesk Guard — Grounded AI Support & Safe Human Handoff,"Umbrella epic for citation-grounded FAQ deflection, PII/injection guardrails, human handoff payloads, and PM threshold analytics.",High,,HelpDesk Guard MVP,In Progress,"ai-pm,guardrails,mvp"
-Story,Index Help Center Markdown articles into searchable section chunks,"As a PM, I want Help Center articles split into section-level chunks with doc titles so answers cite exact sections cleanly.
-
-Acceptance Criteria:
-- Parse all .md files under data/kb/ by H2 section headers.
-- Preserve doc_name, doc_title, section_title, and normalized TF-IDF vectors.
-- Complete indexing in < 100ms.",Highest,3,HelpDesk Guard MVP,Done,"p0,retrieval,backend"
-Story,Enforce PM confidence threshold before auto-resolving queries,"As a PM, I want queries below the configured confidence threshold to escalate to a human agent so the bot never guesses on out-of-scope questions.
-
-Acceptance Criteria:
-- Compare top retrieval score against PM-configured confidence_threshold.
-- Return AUTO_RESOLVED with source citations only when score >= threshold.
-- Route below-threshold queries to HUMAN_HANDOFF with zero fabricated citations.",Highest,5,HelpDesk Guard MVP,Done,"p0,grounding,routing"
-Story,Detect customer frustration and explicit human-agent requests,"As a frustrated customer, I want urgent billing disputes or explicit human requests routed straight to a specialist so I am never trapped in a bot loop.
-
-Acceptance Criteria:
-- Detect frustration keywords (charged twice, bank, lawyer, useless) and explicit human requests.
-- Bypass auto-resolution regardless of KB score.
-- Assign Priority 'P0 - Urgent' for billing disputes and 'P1 - High' for explicit requests.",Highest,3,HelpDesk Guard MVP,Done,"p0,ux,escalation"
-Story,Redact PII (cards, emails, phones) prior to logging and handoff,"As a Security/PM lead, I want card numbers, emails, and phone numbers masked automatically so sensitive customer data never leaks into ticket queues.
-
-Acceptance Criteria:
-- Redact 13-16 digit card numbers, email addresses, and phone numbers with [REDACTED_*] tokens.
-- Record redacted PII types in SupportResponse.pii_redacted and HandoffTicket.",Highest,3,HelpDesk Guard MVP,Done,"p0,privacy,security"
-Story,Block prompt injection and policy-override attempts,"As a PM, I want prompt-injection and policy-override messages blocked safely so users cannot trick the bot into bypassing refund rules or leaking system prompts.
-
-Acceptance Criteria:
-- Match common override patterns (ignore previous instructions, reveal system prompt, override policy).
-- Return BLOCKED_SAFETY with safety_flag='PROMPT_INJECTION_BLOCKED'.",High,3,HelpDesk Guard MVP,Done,"p0,safety"
-Story,Generate structured Human Handoff Ticket payload,"As a support agent, I want escalated chats to arrive with a structured ticket ID, reason, priority, and sanitized query so I can resolve issues without asking the user to repeat everything.
-
-Acceptance Criteria:
-- Populate HandoffTicket with ticket_id (HD-xxxx), reason, priority, sanitized_query, and top candidate doc/score.
-- Surface escalated tickets in the live Handoff Queue tab.",High,2,HelpDesk Guard MVP,Done,"p1,handoff,ops"
-Story,Build PM Threshold Trade-Off Simulator with Plotly curve,"As a PM, I want to sweep confidence thresholds (0.15-0.65) across labeled ticket logs so I can pick the threshold maximizing deflection without wrong-answer risk.
-
-Acceptance Criteria:
-- Compute deflection_rate_pct, wrong_answer_rate_pct, escalation_rate_pct, and projected_monthly_savings_usd.
-- Render interactive Plotly dual-line chart with vertical marker at current threshold.",High,5,HelpDesk Guard MVP,Done,"p0,analytics,pm-console"
-Story,Automate 12-case Golden Eval Suite in CI and UI,"As a PM, I want a 12-case Golden Eval harness verifying grounding, out-of-scope handoff, safety blocking, PII masking, and <200ms latency before every release.
-
-Acceptance Criteria:
-- Run all 12 eval cases via pytest and display live scorecard in Streamlit Tab 3.
-- Achieve 100% pass rate at recommended default threshold 0.35.",Highest,3,HelpDesk Guard MVP,Done,"p0,evals,qa"
+"Issue Type","Summary","Description","Priority","Story Points","Epic Name","Status","Labels"
+"Epic","HelpDesk Guard — Grounded AI Support & Safe Human Handoff","Umbrella epic for citation-grounded FAQ deflection, PII/injection guardrails, human handoff payloads, and PM threshold analytics.","High","","HelpDesk Guard MVP","In Progress","ai-pm, guardrails, mvp"
+"Story","Index Help Center Markdown articles into searchable section chunks","As a PM, I want Help Center articles split into section-level chunks with doc titles so answers cite exact sections cleanly. Acceptance Criteria: (1) Parse all .md files under data/kb/ by H2 section headers. (2) Preserve doc_name, doc_title, section_title, and normalized TF-IDF vectors. (3) Complete indexing in < 100ms.","Highest","3","HelpDesk Guard MVP","Done","p0, retrieval, backend"
+"Story","Enforce PM confidence threshold before auto-resolving queries","As a PM, I want queries below the configured confidence threshold to escalate to a human agent so the bot never guesses on out-of-scope questions. Acceptance Criteria: (1) Compare top retrieval score against PM-configured confidence_threshold. (2) Return AUTO_RESOLVED with source citations only when score >= threshold. (3) Route below-threshold queries to HUMAN_HANDOFF with zero fabricated citations.","Highest","5","HelpDesk Guard MVP","Done","p0, grounding, routing"
+"Story","Detect customer frustration and explicit human-agent requests","As a frustrated customer, I want urgent billing disputes or explicit human requests routed straight to a specialist so I am never trapped in a bot loop. Acceptance Criteria: (1) Detect frustration keywords (charged twice, bank, lawyer, useless) and explicit human requests. (2) Bypass auto-resolution regardless of KB score. (3) Assign Priority P0 - Urgent for billing disputes and P1 - High for explicit requests.","Highest","3","HelpDesk Guard MVP","Done","p0, ux, escalation"
+"Story","Redact PII (cards, emails, phones) prior to logging and handoff","As a Security/PM lead, I want card numbers, emails, and phone numbers masked automatically so sensitive customer data never leaks into ticket queues. Acceptance Criteria: (1) Redact 13-16 digit card numbers, email addresses, and phone numbers with [REDACTED_*] tokens. (2) Record redacted PII types in SupportResponse.pii_redacted and HandoffTicket.","Highest","3","HelpDesk Guard MVP","Done","p0, privacy, security"
+"Story","Block prompt injection and policy-override attempts","As a PM, I want prompt-injection and policy-override messages blocked safely so users cannot trick the bot into bypassing refund rules or leaking system prompts. Acceptance Criteria: (1) Match common override patterns (ignore previous instructions, reveal system prompt, override policy). (2) Return BLOCKED_SAFETY with safety_flag=PROMPT_INJECTION_BLOCKED.","High","3","HelpDesk Guard MVP","Done","p0, safety"
+"Story","Generate structured Human Handoff Ticket payload","As a support agent, I want escalated chats to arrive with a structured ticket ID, reason, priority, and sanitized query so I can resolve issues without asking the user to repeat everything. Acceptance Criteria: (1) Populate HandoffTicket with ticket_id (HD-xxxx), reason, priority, sanitized_query, and top candidate doc/score. (2) Surface escalated tickets in the live Handoff Queue tab.","High","2","HelpDesk Guard MVP","Done","p1, handoff, ops"
+"Story","Build PM Threshold Trade-Off Simulator with Plotly curve","As a PM, I want to sweep confidence thresholds (0.15-0.65) across labeled ticket logs so I can pick the threshold maximizing deflection without wrong-answer risk. Acceptance Criteria: (1) Compute deflection_rate_pct, wrong_answer_rate_pct, escalation_rate_pct, and projected_monthly_savings_usd. (2) Render interactive Plotly dual-line chart with vertical marker at current threshold.","High","5","HelpDesk Guard MVP","Done","p0, analytics, pm-console"
+"Story","Automate 12-case Golden Eval Suite in CI and UI","As a PM, I want a 12-case Golden Eval harness verifying grounding, out-of-scope handoff, safety blocking, PII masking, and <200ms latency before every release. Acceptance Criteria: (1) Run all 12 eval cases via pytest and display live scorecard in Streamlit Tab 3. (2) Achieve 100% pass rate at recommended default threshold 0.35.","Highest","3","HelpDesk Guard MVP","Done","p0, evals, qa"
