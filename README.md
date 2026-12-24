@@ -3,7 +3,7 @@
 > **0-to-1 AI Product Management Project:** Built a working citation-grounded customer support assistant with PII & prompt-injection guardrails, confidence-gated human handoff, a PM threshold trade-off simulator, A/B rollout significance testing, and a 12-case automated AI Eval suite—paired with a live **Notion PRD, Figma wireframes, Jira/Linear Sprint Backlog, and RICE matrix**.
 
 ### Live Product Management Artifacts
-* **Notion PM Portfolio & PRD:** [HelpDesk Guard — AI PM Portfolio](https://torch-shrimp-d67.notion.site/HelpDesk-Guard-AI-PM-Portfolio-43ff36e10f66805bb8d9e08003470c84) · [Executive PRD](https://torch-shrimp-d67.notion.site/PRD-9ccf36e10f668307a31d01cc4ca08bf6)
+* **Notion PM Portfolio & PRD:** [HelpDesk Guard — AI PM Portfolio](https://torch-shrimp-d67.notion.site/HelpDesk-Guard-AI-PM-Portfolio-43ff36e10f66805bb8d9e08003470c84) · [Executive PRD](https://torch-shrimp-d67.notion.site/PRD-723f36e10f66835c8a83816de76c4d0e)
 * **Figma Wireframes & PM Flows:** [HelpDesk Guard — Wireframes & PM Flows](https://www.figma.com/design/3dXXeBcnr75pAsJMvwK63S/HelpDesk-Guard-%E2%80%94-Wireframes---PM-Flows?node-id=0-1&p=f&t=0CaiuHarzXlfPFRM-0)
 * **PM Interview Walkthrough:** [pm/INTERVIEW-PREP.md](./pm/INTERVIEW-PREP.md)
 
